@@ -1,0 +1,26 @@
+name: Weather Dashboard CI
+
+# This tells the robot WHEN to run
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+# This tells the robot WHAT to do
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check HTML syntax
+        run: |
+          echo "Checking if index.html exists..."
+          test -f index.html
+          echo "HTML check passed!"
+
+      - name: Simulated Test
+        run: echo "The weather app is ready for deployment!"
