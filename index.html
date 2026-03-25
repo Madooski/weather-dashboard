@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Now</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=DM+Sans:wght@300;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="logo">
+        <img src="assets/images/logo.svg" alt="Weather Now Logo">
+        <span>Weather Now</span>
+      </div>
+      <button id="unitToggle" class="unit-toggle" aria-label="Toggle units">
+        <span class="unit-c active">°C</span>
+        <div class="toggle-slider">
+          <div class="toggle-knob"></div>
+        </div>
+        <span class="unit-f">°F</span>
+      </button>
+    </header>
+
+    <main class="main-content">
+
+      <!-- Search Section -->
+      <section class="search-section">
+        <h1 class="hero-title">How's the sky looking today?</h1>
+        <div class="search-bar">
+          <img src="assets/images/icon-search.svg" alt="Search icon">
+          <input type="text" id="cityInput" placeholder="Search for a place...">
+          <button id="searchBtn">Search</button>
+        </div>
+      </section>
+
+      <!-- Dashboard Layout -->
+      <div class="dashboard grid">
+
+        <!-- Current Weather Component -->
+        <article class="current-weather highlight-card">
+          <div class="current-info">
+            <h2 id="cityName">City, Country</h2>
+            <p id="currentDate">Day, Month DD, YYYY</p>
+          </div>
+          <div class="current-temp-container">
+            <img id="currentIcon" src="assets/images/icon-sunny.webp" alt="Weather Condition">
+            <span id="currentTemp" class="large-temp">--°</span>
+          </div>
+        </article>
+
+        <!-- Hourly Forecast Component (Sidebar on Desktop) -->
+        <aside class="hourly-forecast card">
+          <div class="hourly-header">
+            <h3>Hourly forecast</h3>
+            <button class="day-selector" id="hourlyDaySelector">
+              Today
+              <img src="assets/images/icon-dropdown.svg" alt="dropdown arrow">
+            </button>
+          </div>
+          <ul class="hourly-list scrollbar" id="hourlyList">
+            <!-- Javascript items will go here -->
+            <li>Loading...</li>
+          </ul>
+        </aside>
+
+        <!-- Weather Stats Bento Grid -->
+        <div class="stats-grid">
+          <article class="stat-card">
+            <h4>Feels Like</h4>
+            <p id="feelsLikeValue">--°</p>
+          </article>
+          <article class="stat-card">
+            <h4>Humidity</h4>
+            <p id="humidityValue">--%</p>
+          </article>
+          <article class="stat-card">
+            <h4>Wind</h4>
+            <p id="windValue">-- km/h</p>
+          </article>
+          <article class="stat-card">
+            <h4>Precipitation</h4>
+            <p id="precipValue">-- mm</p>
+          </article>
+        </div>
+
+        <!-- Daily Forecast Component -->
+        <section class="daily-forecast card stretch-card">
+          <h3>Daily forecast</h3>
+          <ul class="daily-list flex" id="dailyList">
+            <!-- Javascript items will go here -->
+            <li>Loading...</li>
+          </ul>
+        </section>
+
+      </div> <!-- End dashboard grid -->
+    </main>
+
+  </div> <!-- End App Container -->
+
+  <div id="notification-container"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
